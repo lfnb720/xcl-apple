@@ -1,22 +1,45 @@
 name: Apple
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'apple/**'
+      - 'android/**'
+      - '.github/workflows/apple.yml'
   workflow_dispatch:
+
+concurrency:
+  group: apple-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   ios:
     name: iOS IPA (unsigned)
-    runs-on: macos-13
+    runs-on: macos-14
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+
+      - name: Cache iOS JRE (42 MB)
+        uses: actions/cache@v4
+        with:
+          path: apple/ios/Resources/jre8
+          key: ios-jre8-zero-aarch64-${{ hashFiles('apple/ios/build_ios_ipa.sh') }}
+          restore-keys: ios-jre8-zero-aarch64-
+
       - name: Install deps
         run: brew install xcodegen
+
       - name: Build IPA
         run: |
           chmod +x apple/ios/build_ios_ipa.sh
           ./apple/ios/build_ios_ipa.sh
+
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
           name: XCL-ios-ipa
           path: apple/ios/build/XCL.ipa
+          if-no-files-found: error
+          retention-days: 14
