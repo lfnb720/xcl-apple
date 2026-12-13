@@ -68,4 +68,4 @@ targets:
         CLANG_ENABLE_OBJC_ARC: YES
         CODE_SIGNING_ALLOWED: NO
         ENABLE_BITCODE: NO
-        OTHER_LDFLAGS: "-Wl,-rpath,@executable_path/jre8/lib -Wl,-rpath,@executable_path/jre8/lib/server"
+        OTHER_LDFLAGS: "-Wl,-rpath,@executable_path/jre8/lib -Wl,-rpath,@executable_path/jre8/lib/server -framework XCLIOSGL"
