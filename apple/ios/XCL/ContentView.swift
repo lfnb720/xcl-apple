@@ -464,7 +464,7 @@ struct ContentView: View {
         if launching { return }
         launching = true
         runtimeLog = []
-        alertText = "正在启动 Minecraft \(currentVersionId)…\n\n会先加载 LWJGL/iOS 图形层，预期会报错（这正是下一步要补的）"
+        alertText = "正在启动 Minecraft \(currentVersionId)…\n\n会先加载 LWJGL/iOS 图形层，首次启动会比较慢，请耐心等待。"
         showAlert = true
         let ver = currentVersionId
         DispatchQueue.global(qos: .userInitiated).async {

@@ -25,7 +25,9 @@ final class JvmRuntime {
     }
 
     var gameDir: String {
-        let d = tmpDir + "/game"
+        // 放在 Documents 下（tmp 会被 iOS 随时清理，不能存游戏数据）
+        let base = (FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first?.path ?? tmpDir)
+        let d = base + "/xcl/game"
         try? FileManager.default.createDirectory(atPath: d, withIntermediateDirectories: true)
         return d
     }
@@ -138,7 +140,8 @@ final class JvmRuntime {
                 || line.contains("IosGL") || line.contains("ngl")
                 || line.contains("UnsatisfiedLink") || line.contains("NoClassDefFound")
                 || line.contains("ClassNotFound") || line.contains("gameArgs=")
-                || line.contains("SecurityManager") {
+                || line.contains("SecurityManager")
+                || (line.hasPrefix("[XCL]") && !line.hasPrefix("[XCL] classpath=")) {
                 key.append(line)
             }
         }
